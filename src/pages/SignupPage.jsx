@@ -21,13 +21,14 @@ function pwdStrength(pwd) {
   return s;
 }
 
-export default function SignupPage({ onSignup }) {
+export default function SignupPage({ onSignup, onGoLogin }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", password: "", confirm: "" });
   const [errors, setErrors] = useState({});
   const [showPwd, setShowPwd] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [apiError, setApiError] = useState("");
   const strength = pwdStrength(form.password);
 
   const validate = () => {
@@ -47,13 +48,24 @@ export default function SignupPage({ onSignup }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setApiError("");
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1400));
-    setLoading(false);
-    setSuccess(true);
-    setTimeout(() => onSignup && onSignup(form), 1400);
+    
+    try {
+      const result = await onSignup(form);
+      if (result.success) {
+        setSuccess(true);
+        setTimeout(() => onGoLogin && onGoLogin(), 1400);
+      } else {
+        setApiError(result.error || "Signup failed. Please try again.");
+      }
+    } catch (err) {
+      setApiError("An unexpected error occurred. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -98,8 +110,10 @@ export default function SignupPage({ onSignup }) {
         <h2 className="form-heading">Create Account</h2>
         <p className="form-subtext">
           Already a member?{" "}
-          <a onClick={e => { e.preventDefault(); onSignup && onSignup(null); }}>Sign in</a>
+          <a onClick={e => { e.preventDefault(); onGoLogin && onGoLogin(); }}>Sign in</a>
         </p>
+
+        {apiError && <div className="hm-field-error" style={{ marginBottom: '12px', textAlign: 'center' }}>{apiError}</div>}
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="field-row-2">

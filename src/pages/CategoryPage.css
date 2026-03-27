@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --red: #e50010;
+  --red-dark: #c4000d;
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
+  --gray-200: #e8e8e8;
+  --gray-300: #d4d4d4;
+  --gray-400: #a3a3a3;
+  --gray-500: #737373;
+  --gray-700: #404040;
+  --gray-900: #171717;
+}
+
+.category-page {
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  background: var(--white);
+  min-height: 100vh;
+}
+
+/* ─── CATEGORY HERO ────────────────────────── */
+.cat-hero {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.cat-hero__inner {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 800px;
+}
+
+/* Category-specific gradient backgrounds */
+.cat-hero--men {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.cat-hero--women {
+  background: linear-gradient(135deg, #6b2d5b 0%, #4a1942 100%);
+}
+
+.cat-hero--kids {
+  background: linear-gradient(135deg, #00b4d8 0%, #0077b6 100%);
+}
+
+.cat-hero--sport {
+  background: linear-gradient(135deg, #e65100 0%, #bf360c 100%);
+}
+
+.cat-hero--sale {
+  background: linear-gradient(135deg, #e50010 0%, #b71c1c 100%);
+}
+
+/* Breadcrumb */
+.cat-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.cat-breadcrumb a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.cat-breadcrumb a:hover {
+  color: var(--white);
+}
+
+.cat-breadcrumb span:last-child {
+  color: var(--white);
+}
+
+/* Hero Title */
+.cat-hero__title {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+/* Hero Subtitle */
+.cat-hero__subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+/* ─── TOOLBAR ──────────────────────────────── */
+.cat-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.cat-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--gray-500);
+}
+
+.cat-sort {
+  padding: 8px 16px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  background: var(--white);
+  border: 1px solid var(--gray-300);
+  border-radius: 0;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.cat-sort:hover,
+.cat-sort:focus {
+  border-color: var(--gray-500);
+}
+
+.cat-sort option {
+  font-family: 'Inter', sans-serif;
+}
+
+/* ─── PRODUCT GRID ─────────────────────────── */
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Loading & Empty States */
+.cat-loading,
+.cat-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 24px;
+  font-size: 15px;
+  color: var(--gray-500);
+}
+
+.cat-empty {
+  font-style: italic;
+}
+
+/* ─── RESPONSIVE ───────────────────────────── */
+@media (max-width: 1100px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .cat-hero {
+    min-height: 200px;
+  }
+
+  .cat-hero__inner {
+    padding: 32px 20px;
+  }
+
+  .cat-toolbar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 16px 20px;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    padding: 16px;
+  }
+}

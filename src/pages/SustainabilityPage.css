@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+.sustainability-page {
+  font-family: 'Inter', sans-serif;
+  color: var(--black);
+  background: var(--white);
+}
+
+/* ─── HERO ─────────────────────────────── */
+.sust-hero {
+  width: 100%;
+  min-height: 300px;
+  background: linear-gradient(135deg, #1b4332 0%, #2d6a4f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+}
+
+.sust-hero__inner {
+  text-align: center;
+  max-width: 800px;
+}
+
+.sust-hero__title {
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+
+.sust-hero__subtitle {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ─── SECTIONS ─────────────────────────── */
+.sust-section {
+  padding: 80px 24px;
+}
+
+.sust-section__inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.sust-section--dark {
+  background: #f8f8f8;
+}
+
+.sust-section--cta {
+  background: #1a1a1a;
+}
+
+.sust-section--cta .sust-heading,
+.sust-section--cta .sust-text {
+  color: var(--white);
+}
+
+.sust-section--cta .sust-text {
+  opacity: 0.85;
+}
+
+/* ─── LABEL ────────────────────────────── */
+.sust-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--red);
+  margin-bottom: 12px;
+}
+
+/* ─── HEADING ──────────────────────────── */
+.sust-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+/* ─── TEXT ─────────────────────────────── */
+.sust-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #444;
+  max-width: 700px;
+}
+
+/* ─── PILLARS GRID ─────────────────────── */
+.sust-pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.sust-pillar {
+  padding: 32px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sust-pillar:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.sust-pillar__icon {
+  display: block;
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.sust-pillar__title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 12px;
+}
+
+.sust-pillar__text {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* ─── GOALS ────────────────────────────── */
+.sust-goals {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 40px;
+}
+
+.sust-goal {
+  padding: 24px;
+  border: 1px solid #eee;
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.sust-goal__number {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--red);
+  margin-bottom: 4px;
+}
+
+.sust-goal__label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 16px;
+}
+
+.sust-goal__bar {
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.sust-goal__fill {
+  height: 100%;
+  background: var(--red);
+  border-radius: 4px;
+  transition: width 1s ease;
+}
+
+.sust-goal__progress {
+  font-size: 0.85rem;
+  color: #888;
+}
+
+/* ─── CTA BUTTON ───────────────────────── */
+.sust-cta-btn {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  padding: 16px 40px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-decoration: none;
+  margin-top: 24px;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.sust-cta-btn:hover {
+  background: var(--red-dark);
+}
+
+.sust-cta-btn:active {
+  transform: scale(0.98);
+}
+
+/* ─── RESPONSIVE ───────────────────────── */
+@media (max-width: 768px) {
+  .sust-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .sust-goals {
+    grid-template-columns: 1fr;
+  }
+
+  .sust-hero {
+    min-height: 250px;
+    padding: 60px 24px;
+  }
+
+  .sust-section {
+    padding: 60px 24px;
+  }
+
+  .sust-heading {
+    font-size: 1.75rem;
+  }
+
+  .sust-text {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .sust-pillar {
+    padding: 24px;
+  }
+
+  .sust-goal {
+    padding: 20px;
+  }
+
+  .sust-cta-btn {
+    padding: 14px 32px;
+    font-size: 0.9rem;
+  }
+}

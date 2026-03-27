@@ -18,6 +18,7 @@ export default function LoginPage({ prefillEmail, onLogin, onGoSignup }) {
   const [remember, setRemember] = useState(false);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [apiError, setApiError] = useState("");
 
   const validate = () => {
     const e = {};
@@ -33,13 +34,23 @@ export default function LoginPage({ prefillEmail, onLogin, onGoSignup }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setApiError("");
     const errs = validate();
     if (Object.keys(errs).length) { setErrors(errs); return; }
     setLoading(true);
-    await new Promise(r => setTimeout(r, 1500));
-    setLoading(false);
-    setSuccess(true);
-    setTimeout(() => onLogin && onLogin(form), 1300);
+    
+    try {
+      const result = await onLogin(form);
+      if (result.success) {
+        setSuccess(true);
+      } else {
+        setApiError(result.error || "Login failed. Please try again.");
+      }
+    } catch (err) {
+      setApiError("An unexpected error occurred. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -89,6 +100,8 @@ export default function LoginPage({ prefillEmail, onLogin, onGoSignup }) {
           New to H&amp;M?{" "}
           <a onClick={e => { e.preventDefault(); onGoSignup && onGoSignup(); }}>Create account</a>
         </p>
+
+        {apiError && <div className="login-err" style={{ marginBottom: '16px', textAlign: 'center' }}>{apiError}</div>}
 
         <form onSubmit={handleSubmit} noValidate>
           <div className="login-field">
